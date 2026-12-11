@@ -1,0 +1,35 @@
+plugins { id 'java' }
+
+java { sourceCompatibility = JavaVersion.VERSION_17 }
+dependencies {
+    implementation fileTree('lib') { include '*.jar' }
+    testImplementation fileTree('test-lib') { include '*.jar' }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+test {
+    useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
+    testLogging { events 'passed', 'failed', 'skipped' }
+}
+jar {
+    manifest {
+        attributes 'Main-Class': 'rice.Main',
+            'Class-Path': configurations.runtimeClasspath.files.collect {
+                'lib/' + it.name
+            }.sort().join(' ')
+    }
+}
+tasks.register('bundle', Sync) {
+    dependsOn jar
+    from jar
+    from('lib') { into 'lib' }
+    into layout.buildDirectory.dir('game')
+}
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+    options.addBooleanOption('notimestamp', true)
+    options.addStringOption('Xdoclint:all,-missing', '-quiet')
+}
+build.dependsOn bundle, javadoc

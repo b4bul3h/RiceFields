@@ -1,0 +1,23 @@
+.root { -fx-font-family: "SansSerif"; -fx-font-size: 15px; -fx-background-color: #faf9f4; -fx-padding: 22 26; }
+.label { -fx-text-fill: #203f39; }
+.title { -fx-font-size: 26px; -fx-font-weight: bold; }
+.heading { -fx-font-weight: bold; -fx-font-size: 17px; }
+.button, .tab { -fx-background-color: #e2eae3; -fx-background-radius: 6; -fx-text-fill: #183d34; -fx-padding: 10 15; -fx-cursor: hand; }
+.button:hover { -fx-opacity: 0.82; }
+.button:focused { -fx-effect: dropshadow(gaussian, #61857a, 5, 0.3, 0, 0); }
+.tab-header-background { -fx-background-color: transparent; }
+.tab-header-area { -fx-padding: 0; }
+.tab-content-area { -fx-padding: 18 0 0 0; }
+.tab:selected, .action, #player { -fx-background-color: #126353; -fx-text-fill: white; }
+.tab:selected .tab-label { -fx-text-fill: white; }
+#bot { -fx-background-color: #af502e; -fx-text-fill: white; }
+#free { -fx-background-color: #ece9db; }
+#free, #bot, #player { -fx-font-weight: bold; -fx-font-size: 20px; }
+.action { -fx-alignment: center-left; -fx-padding: 12 14; }
+#info, #error { -fx-padding: 10 16; -fx-background-radius: 6; -fx-font-weight: bold; }
+#info { -fx-background-color: #dbece4; }
+#error { -fx-background-color: #fae5db; -fx-text-fill: #933717; }
+.default-color0.chart-series-line { -fx-stroke: #126353; }
+.default-color1.chart-series-line { -fx-stroke: #af502e; }
+.default-color0.chart-line-symbol { -fx-background-color: #126353, white; }
+.default-color1.chart-line-symbol { -fx-background-color: #af502e, white; }

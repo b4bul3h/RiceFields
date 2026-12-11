@@ -1,0 +1,13 @@
+RICE/1 [[0, 2, 4, 6, 8], [3, 5, 7, 4, 6], [4, 6, 8, 6, 4], [6, 4, 7, 5, 3], [8, 6, 4, 2, 0]] Farm[water=6, rice=12, people=4, houses=1, land=1, crop=4] water=5 irrigation=3/6 house=4/8/1 births=free+1 harvest=2 growth=2/3 goal=13 bot=3
+0 Day[player=Farm[water=6, rice=12, people=4, houses=1, land=1, crop=4], bot=Farm[water=6, rice=12, people=4, houses=1, land=1, crop=4], yours=0, theirs=0]
+1 Day[player=Farm[water=6, rice=16, people=3, houses=1, land=2, crop=4], bot=Farm[water=6, rice=16, people=3, houses=1, land=2, crop=4], yours=1, theirs=23]
+-3 Day[player=Farm[water=2, rice=11, people=4, houses=2, land=2, crop=4], bot=Farm[water=2, rice=11, people=4, houses=2, land=2, crop=4], yours=-3, theirs=-3]
+5 Day[player=Farm[water=2, rice=14, people=3, houses=2, land=3, crop=5], bot=Farm[water=2, rice=14, people=3, houses=2, land=3, crop=5], yours=5, theirs=19]
+-1 Day[player=Farm[water=7, rice=18, people=5, houses=2, land=3, crop=5], bot=Farm[water=7, rice=18, people=5, houses=2, land=3, crop=5], yours=-1, theirs=-1]
+-3 Day[player=Farm[water=3, rice=13, people=7, houses=3, land=3, crop=5], bot=Farm[water=3, rice=13, people=7, houses=3, land=3, crop=5], yours=-3, theirs=-3]
+2 Day[player=Farm[water=3, rice=16, people=6, houses=3, land=4, crop=5], bot=Farm[water=3, rice=16, people=6, houses=3, land=4, crop=5], yours=2, theirs=8]
+10 Day[player=Farm[water=3, rice=19, people=5, houses=3, land=5, crop=5], bot=Farm[water=3, rice=19, people=5, houses=3, land=5, crop=5], yours=10, theirs=14]
+16 Day[player=Farm[water=3, rice=22, people=4, houses=3, land=6, crop=5], bot=Farm[water=3, rice=22, people=4, houses=3, land=6, crop=5], yours=16, theirs=22]
+-1 Day[player=Farm[water=8, rice=25, people=7, houses=3, land=6, crop=5], bot=Farm[water=8, rice=25, people=7, houses=3, land=6, crop=5], yours=-1, theirs=-1]
+6 Day[player=Farm[water=8, rice=28, people=5, houses=3, land=7, crop=5], bot=Farm[water=8, rice=28, people=5, houses=3, land=7, crop=5], yours=6, theirs=18]
+MAP 2110011020100020102200221

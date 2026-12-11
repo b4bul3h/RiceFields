@@ -1,0 +1,93 @@
+name: RiceFields
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and test
+        run: sh gradlew --no-daemon clean build
+      - name: Check both game files
+        run: |
+          set -eu
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            sh start-mac.sh --demo
+            sh start-mac.sh --built --demo
+          else
+            java -jar Rice.jar --demo
+            java -jar build/game/Rice.jar --demo
+          fi
+      - name: Check the game window on macOS
+        if: runner.os == 'macOS'
+        timeout-minutes: 3
+        run: |
+          set -eu
+          /usr/libexec/java_home -F -v 17
+          uname -m
+          cat > WindowCheck.java <<'JAVA'
+          import javafx.application.Platform;
+          import javafx.stage.Stage;
+          import javafx.stage.Window;
+          import javafx.scene.control.Button;
+          import java.nio.file.*;
+          public class WindowCheck {
+              public static void premain(String args) {
+                  if (ModuleLayer.boot().findModule("javafx.controls").isEmpty()) return;
+                  Probe.start();
+              }
+              static class Probe {
+                  static void start() {
+                      Thread t = new Thread(() -> {
+                          for (int i = 0; i < 90; i++) {
+                              try { Thread.sleep(500); }
+                              catch (InterruptedException e) { return; }
+                              try { Platform.runLater(Probe::check); }
+                              catch (IllegalStateException waitingForStartup) { continue; }
+                          }
+                          System.exit(2);
+                      });
+                      t.setDaemon(true);
+                      t.start();
+                  }
+                  private static void check() {
+                      for (Window w : Window.getWindows()) {
+                          if (!(w instanceof Stage s) || !s.isShowing()
+                                  || !"Рисовые поля".equals(s.getTitle()) || s.getScene() == null) continue;
+                          if (s.getScene().getRoot().lookupAll(".button").stream()
+                                  .noneMatch(n -> n instanceof Button b && "Новая игра".equals(b.getText())
+                                      && b.getWidth() > 0)) continue;
+                          try { Files.writeString(Path.of("window.ok"), s.getTitle()); }
+                          catch (Exception e) { throw new RuntimeException(e); }
+                          System.out.println("OK: " + s.getTitle());
+                          Platform.exit();
+                          return;
+                      }
+                  }
+              }
+          }
+          JAVA
+          javac -encoding UTF-8 -cp 'lib/mac/*' WindowCheck.java
+          echo 'Premain-Class: WindowCheck' > agent.mf
+          jar cfm window-check.jar agent.mf WindowCheck.class 'WindowCheck$Probe.class'
+          for mode in ready built; do
+            rm -f window.ok
+            if [[ "$mode" == built ]]; then set -- --built; else set --; fi
+            JAVA_TOOL_OPTIONS="-javaagent:window-check.jar" sh start-mac.sh "$@"
+            test -s window.ok
+          done

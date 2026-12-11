@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"rice","l":"Bot"},{"p":"rice","l":"Game.Day"},{"p":"rice","l":"Farm"},{"p":"rice","l":"Game"},{"p":"rice","l":"Main"},{"p":"rice","l":"RiceApp"},{"p":"rice","l":"Save"},{"p":"rice","l":"Trends"}];updateSearchResults();
